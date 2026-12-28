@@ -1,0 +1,1162 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全聯新人小指引｜鼠鼠帶你上手</title>
+
+<style>
+:root {
+  --green: #567c60;
+  --dark-green: #385b43;
+  --light-green: #e8f0e7;
+  --cream: #faf8ef;
+  --white: #ffffff;
+  --text: #35483a;
+  --muted: #819083;
+  --border: #dce6da;
+  --shadow: 0 8px 28px rgba(56,91,67,.09);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; border: none; }
+
+.topbar {
+  height: 66px;
+  background: var(--green);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.topbar small {
+  opacity: .85;
+  font-size: 12px;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  color: var(--dark-green);
+  font-size: 27px;
+  margin: 0 0 8px;
+}
+
+.welcome p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 285px minmax(0,1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 19px;
+  box-shadow: var(--shadow);
+}
+
+.mouse-panel {
+  text-align: center;
+  padding: 22px 18px;
+}
+
+.mouse-avatar {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+.mouse-panel h3 {
+  color: var(--dark-green);
+  margin: 5px 0;
+}
+
+.mouse-panel p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 7px 0 0;
+}
+
+.section-title {
+  font-size: 15px;
+  color: var(--dark-green);
+  font-weight: 800;
+  margin: 0 0 13px;
+}
+
+.game-link {
+  display: block;
+  text-decoration: none;
+  background: #f3f7f1;
+  color: var(--dark-green);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 13px;
+  margin-top: 9px;
+  transition: .2s;
+}
+
+.game-link:hover {
+  background: var(--light-green);
+  transform: translateY(-2px);
+}
+
+.game-link strong {
+  display: block;
+  font-size: 14px;
+}
+
+.game-link span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-btn {
+  background: #f0f5ef;
+  color: var(--dark-green);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 12px;
+}
+
+.tool-btn:hover { background: var(--light-green); }
+
+.chat-panel {
+  min-height: 680px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.chat-header {
+  background: #eef4eb;
+  border-bottom: 1px solid var(--border);
+  padding: 17px 21px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-header h2 {
+  font-size: 17px;
+  margin: 0;
+  color: var(--dark-green);
+}
+
+.chat-header small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.chat-tools {
+  display: flex;
+  gap: 7px;
+}
+
+.chat-tools button {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--dark-green);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+.chat-body {
+  flex: 1;
+  min-height: 450px;
+  max-height: 580px;
+  overflow-y: auto;
+  padding: 22px;
+  background:
+    radial-gradient(#dce8d9 .7px, transparent .7px);
+  background-size: 18px 18px;
+}
+
+.message {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 19px;
+  align-items: flex-start;
+}
+
+.message.user { flex-direction: row-reverse; }
+
+.message-avatar {
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e5eee2;
+  object-fit: contain;
+  padding: 3px;
+}
+
+.message.user .message-avatar {
+  background: var(--green);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+
+.bubble {
+  max-width: 82%;
+  padding: 13px 16px;
+  border-radius: 5px 16px 16px 16px;
+  background: white;
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 10px #00000008;
+  line-height: 1.85;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user .bubble {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 16px 5px 16px 16px;
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 5px 0;
+}
+
+.typing-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.typing-dots i {
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: bounce 1s infinite alternate;
+}
+
+.typing-dots i:nth-child(2) { animation-delay: .2s; }
+.typing-dots i:nth-child(3) { animation-delay: .4s; }
+
+@keyframes bounce {
+  to { transform: translateY(-5px); opacity: .4; }
+}
+
+.suggestions {
+  padding: 12px 19px 3px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  background: white;
+}
+
+.suggestions button {
+  color: var(--green);
+  background: #f2f6f0;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.suggestions button:hover { background: var(--light-green); }
+
+.chat-input-area {
+  padding: 15px 18px 18px;
+  background: white;
+  border-top: 1px solid var(--border);
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+#questionInput {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 15px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  outline: none;
+  background: #fbfcf9;
+  color: var(--text);
+}
+
+#questionInput:focus { border-color: var(--green); }
+
+.icon-btn {
+  background: #edf3eb;
+  color: var(--dark-green);
+  border-radius: 11px;
+  padding: 12px;
+  min-width: 43px;
+}
+
+.send-btn {
+  background: var(--green);
+  color: white;
+  border-radius: 11px;
+  padding: 12px 19px;
+  font-weight: 700;
+}
+
+.send-btn:hover { background: var(--dark-green); }
+
+.send-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 9px;
+  text-align: center;
+}
+
+.footer {
+  text-align: center;
+  color: #9aa79a;
+  font-size: 11px;
+  padding: 22px 0 10px;
+}
+
+@media (max-width: 800px) {
+  .main-layout { grid-template-columns: 1fr; }
+
+  .sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mouse-panel { grid-row: span 2; }
+  .chat-panel { min-height: 650px; }
+
+  .chat-body {
+    min-height: 400px;
+    padding: 15px;
+  }
+
+  .bubble { max-width: 88%; }
+}
+
+@media (max-width: 520px) {
+  .topbar { padding: 0 15px; }
+  .topbar small { display: none; }
+  .page { padding: 0 11px; margin-top: 20px; }
+  .welcome h1 { font-size: 22px; }
+  .sidebar { display: flex; }
+  .mouse-avatar { width: 115px; height: 115px; }
+  .chat-header { padding: 13px; }
+  .chat-tools button { padding: 7px; }
+  .chat-input-area { padding: 12px; }
+  .send-btn { padding: 12px; }
+  .input-row { gap: 5px; }
+  #questionInput { padding: 12px 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="logo">🐹 全聯新人小指引</div>
+  <small>全聯淡水自強店｜乾貨部門教育小幫手</small>
+</header>
+
+<main class="page">
+
+  <section class="welcome">
+    <h1>鼠鼠帶你一起上手！</h1>
+    <p>不懂就問，讓鼠鼠陪你熟悉每天的工作。</p>
+  </section>
+
+  <div class="main-layout">
+
+    <aside class="sidebar">
+
+      <section class="panel mouse-panel">
+        <img class="mouse-avatar"
+             src="./鼠鼠.png"
+             alt="鼠鼠人物"
+             onerror="this.style.display='none'">
+
+        <h3>嗨！我是鼠鼠</h3>
+        <p>
+          新人不用緊張！<br>
+          有關乾貨工作的問題，<br>
+          都可以來問問我喔！
+        </p>
+      </section>
+
+      <section class="panel">
+        <h3 class="section-title">🎮 新人練習專區</h3>
+
+        <a class="game-link" href="https://byong4795-max.github.io/t87657/" target="_blank">
+          <strong>📦 紙球製造所</strong>
+          <span>認識紙箱回收與紙球製作</span>
+        </a>
+
+        <a class="game-link" href="https://byong4795-max.github.io/56gu/" target="_blank">
+          <strong>🛒 撿單補貨練習</strong>
+          <span>練習商品辨識與揀貨流程</span>
+        </a>
+
+        <a class="game-link" href="https://byong4795-max.github.io/12345/" target="_blank">
+          <strong>💰 收銀練習</strong>
+          <span>熟悉結帳與顧客服務</span>
+        </a>
+      </section>
+
+      <section class="panel">
+        <h3 class="section-title">⚙️ 聊天設定</h3>
+        <div class="tools">
+          <button class="tool-btn" onclick="changeFont(-1)">A− 縮小</button>
+          <button class="tool-btn" onclick="changeFont(1)">A+ 放大</button>
+          <button class="tool-btn" onclick="toggleSpeech()" id="speechToggle">🔊 朗讀：開</button>
+        </div>
+      </section>
+
+    </aside>
+
+    <section class="panel chat-panel">
+
+      <div class="chat-header">
+        <div>
+          <h2>🐹 鼠鼠 AI 問答室</h2>
+          <small id="knowledgeStatus">正在載入知識庫……</small>
+        </div>
+
+        <div class="chat-tools">
+          <button onclick="reloadKnowledge()">⟳ 更新資料</button>
+          <button onclick="clearChat()">清除對話</button>
+        </div>
+      </div>
+
+      <div class="chat-body" id="chatBody">
+
+        <div class="message">
+          <img class="message-avatar" src="./鼠鼠.png" alt="鼠鼠">
+          <div class="bubble">
+            哈囉！我是鼠鼠！🐹
+
+            不管你是剛開始接觸乾貨工作，還是遇到不熟悉的狀況，都可以直接問我。
+
+            工作問題我會先查閱店內知識庫；如果只是想聊天，也可以找我說說話喔！
+          </div>
+        </div>
+
+      </div>
+
+      <div class="suggestions">
+        <button onclick="askSuggestion('補貨的流程是什麼？')">補貨流程</button>
+        <button onclick="askSuggestion('PDA 要怎麼使用？')">PDA 使用</button>
+        <button onclick="askSuggestion('遇到即期商品怎麼處理？')">即期品處理</button>
+        <button onclick="askSuggestion('揀貨時要注意什麼？')">揀貨注意事項</button>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="input-row">
+          <input id="questionInput" type="text"
+                 placeholder="有什麼問題想問鼠鼠？"
+                 autocomplete="off">
+
+          <button class="icon-btn" onclick="startVoiceInput()" title="語音輸入">🎙️</button>
+          <button class="send-btn" id="sendButton" onclick="sendQuestion()">傳送</button>
+        </div>
+
+        <div class="status" id="chatStatus">
+          鼠鼠會依照店內知識庫回答，不會自行編造作業規定。
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <footer class="footer">
+    全聯新人小指引｜鼠鼠陪你一起學習
+  </footer>
+
+</main>
+
+<script>
+
+/* =====================================
+   1. 基本設定
+===================================== */
+
+let knowledgeSections = [];
+let knowledgeReady = false;
+let isThinking = false;
+let speechEnabled = true;
+let fontSize = 14;
+
+const chatBody = document.getElementById("chatBody");
+const questionInput = document.getElementById("questionInput");
+const sendButton = document.getElementById("sendButton");
+const chatStatus = document.getElementById("chatStatus");
+const knowledgeStatus = document.getElementById("knowledgeStatus");
+
+const THINKING_TIME = 6000;
+
+
+/* =====================================
+   2. 載入知識庫
+===================================== */
+
+async function loadKnowledge() {
+  knowledgeReady = false;
+  knowledgeSections = [];
+
+  knowledgeStatus.textContent = "正在讀取知識庫……";
+
+  try {
+    const response = await fetch("./knowledge.md?t=" + Date.now());
+
+    if (!response.ok) {
+      throw new Error("找不到 knowledge.md");
+    }
+
+    const markdown = await response.text();
+
+    if (!markdown.trim()) {
+      throw new Error("知識庫內容是空的");
+    }
+
+    knowledgeSections = splitKnowledge(markdown);
+
+    if (knowledgeSections.length === 0) {
+      throw new Error("知識庫沒有可讀取的內容");
+    }
+
+    knowledgeReady = true;
+
+    knowledgeStatus.textContent =
+      "知識庫已載入｜共 " + knowledgeSections.length + " 個資料段落";
+
+    chatStatus.textContent = "知識庫已準備完成，可以開始詢問鼠鼠！";
+
+  } catch (error) {
+    console.error(error);
+
+    knowledgeStatus.textContent = "知識庫載入失敗";
+
+    chatStatus.textContent =
+      "請確認 knowledge.md 和 index.html 放在同一個資料夾，並使用 Live Server 開啟。";
+  }
+}
+
+
+/* =====================================
+   3. 切割知識庫
+===================================== */
+
+function splitKnowledge(markdown) {
+  const lines = markdown.split(/\r?\n/);
+  const sections = [];
+
+  let headingPath = [];
+  let currentTitle = "知識庫內容";
+  let currentText = [];
+
+  function saveSection() {
+    const text = currentText.join("\n").trim();
+
+    if (text.length > 0) {
+      sections.push({
+        title: currentTitle,
+        content: text,
+        fullText: currentTitle + "\n" + text
+      });
+    }
+
+    currentText = [];
+  }
+
+  for (const line of lines) {
+    const heading = line.match(/^(#{1,6})\s+(.+)$/);
+
+    if (heading) {
+      saveSection();
+
+      const level = heading[1].length;
+      const title = heading[2].trim();
+
+      headingPath = headingPath.slice(0, level - 1);
+      headingPath[level - 1] = title;
+
+      currentTitle = headingPath.filter(Boolean).join(" > ");
+      continue;
+    }
+
+    currentText.push(line);
+  }
+
+  saveSection();
+
+  if (sections.length === 0 && markdown.trim()) {
+    sections.push({
+      title: "知識庫內容",
+      content: markdown.trim(),
+      fullText: markdown.trim()
+    });
+  }
+
+  return sections;
+}
+
+
+/* =====================================
+   4. 文字處理
+===================================== */
+
+function normalize(text) {
+  return String(text)
+    .toLowerCase()
+    .replace(/[，。！？、；：""''（）【】《》「」『』\s.,!?;:()[\]{}]/g, "");
+}
+
+function extractTerms(text) {
+  const normalized = normalize(text);
+  const terms = new Set();
+
+  const chinese = normalized.match(/[\u4e00-\u9fff]+/g) || [];
+
+  for (const word of chinese) {
+    if (word.length <= 5) terms.add(word);
+
+    for (let size = 2; size <= 4; size++) {
+      for (let i = 0; i <= word.length - size; i++) {
+        terms.add(word.slice(i, i + size));
+      }
+    }
+  }
+
+  const english = normalized.match(/[a-z0-9]+/g) || [];
+
+  english.forEach(word => {
+    if (word.length >= 1) terms.add(word);
+  });
+
+  return [...terms].filter(term => term.length >= 2);
+}
+
+
+/* =====================================
+   5. 知識庫搜尋
+===================================== */
+
+function searchKnowledge(question) {
+  const query = normalize(question);
+  const terms = extractTerms(question);
+
+  if (!query || terms.length === 0) return [];
+
+  const results = knowledgeSections.map(section => {
+    const content = normalize(section.fullText);
+
+    let score = 0;
+    let matched = 0;
+
+    for (const term of terms) {
+      if (content.includes(term)) {
+        matched++;
+
+        score += term.length >= 4 ? 5 :
+                 term.length === 3 ? 3 : 1;
+      }
+    }
+
+    if (query.length >= 4 && content.includes(query)) {
+      score += 15;
+    }
+
+    const title = normalize(section.title);
+
+    for (const term of terms) {
+      if (title.includes(term)) score += 4;
+    }
+
+    const ratio = matched / Math.max(terms.length, 1);
+
+    return { ...section, score, ratio, matched };
+  });
+
+  return results
+    .filter(item => item.score >= 5 && item.ratio >= 0.12)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4);
+}
+
+
+/* =====================================
+   6. 鼠鼠個性與日常對話
+===================================== */
+
+function getPersonalityReply(question) {
+  const q = question.toLowerCase().trim();
+
+  const randomReply = replies =>
+    replies[Math.floor(Math.random() * replies.length)];
+
+  // 被誇獎
+  if (/你好棒|好棒|你好厲害|好厲害|好聰明|可愛|喜歡你|太神了|厲害耶|優秀|天才|你好帥|好帥|好可愛|好厲害喔/.test(q)) {
+    return randomReply([
+      "哦……我只是全聯店員啦，我們好好上班。（尷尬）",
+      "咦？突然這樣說……有點不好意思耶……我們、我們還是先來工作吧。（搔頭）",
+      "沒、沒有啦！我只是個普通的全聯店員而已……（默默整理貨架）",
+      "啊……謝謝你。不過先別誇我了，貨架好像還有東西沒補完……",
+      "哦……這種話不要突然說啦……我會不知道怎麼回應的。總之，今天也要好好上班！"
+    ]);
+  }
+
+  // 打招呼
+  if (/^(嗨|哈囉|你好|早安|午安|晚安|安安|嘿|hello|hi)/i.test(q)) {
+    return randomReply([
+      "嗨！今天也辛苦了！🐹 有什麼工作上的問題嗎？",
+      "哦！你來啦！今天過得怎麼樣？有什麼需要我幫忙的嗎？",
+      "哈囉！我在這裡喔！今天也一起努力工作吧！"
+    ]);
+  }
+
+  // 感謝
+  if (/謝謝|感謝|多謝/.test(q)) {
+    return randomReply([
+      "不客氣啦！這都是我應該做的。嘿嘿，還有什麼不懂的都可以問我！",
+      "哦……不用客氣啦！能幫上忙就好。",
+      "小事小事！我們同事之間互相幫忙嘛！"
+    ]);
+  }
+
+  // 詢問身份
+  if (/你是誰|你叫什麼|介紹自己|你叫什麼名字/.test(q)) {
+    return "我是鼠鼠！在全聯淡水自強店乾貨部門努力生存……啊不是，是努力工作的普通店員！🐹";
+  }
+
+  // 上班抱怨
+  if (/好累|累死|不想上班|上班好煩|好煩|不想工作|工作好累|好疲倦/.test(q)) {
+    return randomReply([
+      "唉……我懂，工作有時候真的會讓鼠鼠想找個紙箱躲起來……先休息一下、喝口水吧！我們慢慢來。",
+      "辛苦了……今天是不是事情很多？先喘口氣吧，工作可以一步一步完成的。",
+      "我也想躲進倉庫休息一下……不過還是先把手邊的事情做好吧。加油！"
+    ]);
+  }
+
+  // 下班
+  if (/下班|收工/.test(q)) {
+    return "終於可以下班了嗎！辛苦啦！今天也平安度過了呢。回家好好休息，不要再想貨架了！";
+  }
+
+  // 鼓勵
+  if (/我做不到|我不會|我好笨|我很爛|我好差|我不擅長/.test(q)) {
+    return "別這麼說啦！剛開始不熟悉很正常的。很多事情都是做過幾次才會慢慢上手，我們不用急，一起加油！🐹";
+  }
+
+  // 開玩笑或聊天
+  if (/哈哈|笑死|好好笑|笑死我了/.test(q)) {
+    return "欸嘿嘿……你笑得這麼開心，我也忍不住想笑了。（摀嘴）";
+  }
+
+  return null;
+}
+
+
+/* =====================================
+   7. 工作問題回答
+===================================== */
+
+function createMouseAnswer(question, results) {
+
+  if (results.length === 0) {
+    return "唔……這個問題我翻過目前的知識庫了，但沒有找到足夠明確的資料。\n\n我不想隨便給你錯誤的工作資訊，所以這題先不亂回答喔！建議你向店內主管或資深同事確認，避免操作錯誤。🐹";
+  }
+
+  const best = results[0];
+
+  const greetings = [
+    "有喔！我幫你從資料裡找到了相關內容！🐹\n\n",
+    "這個我來幫你查查看！我找到幾個相關的資料段落了。\n\n",
+    "好問題！我翻了一下知識庫，這部分有相關記載喔！\n\n",
+    "別緊張，我們一起看！資料庫裡有提到這件事。\n\n"
+  ];
+
+  let answer = greetings[Math.floor(Math.random() * greetings.length)];
+
+  answer += "📌 " + best.title + "\n\n";
+  answer += best.content.trim();
+
+  if (results.length > 1) {
+    const additional = results.slice(1, 3);
+
+    for (const item of additional) {
+      answer += "\n\n──────────────\n";
+      answer += "📎 補充資料｜" + item.title + "\n\n";
+      answer += item.content.trim();
+    }
+  }
+
+  answer += "\n\n🐹 以上是目前知識庫中找到的內容喔！如果實際現場作業方式與資料不同，請以店內主管公告或最新 SOP 為準。";
+
+  return answer;
+}
+
+
+/* =====================================
+   8. 顯示訊息
+===================================== */
+
+function addMessage(type, text) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+
+  if (type === "user") {
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+    avatar.textContent = "我";
+    message.appendChild(avatar);
+  } else {
+    const avatar = document.createElement("img");
+    avatar.className = "message-avatar";
+    avatar.src = "./鼠鼠.png";
+    avatar.alt = "鼠鼠";
+    message.appendChild(avatar);
+  }
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.style.fontSize = fontSize + "px";
+  bubble.textContent = text;
+
+  message.appendChild(bubble);
+  chatBody.appendChild(message);
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  return message;
+}
+
+
+function showThinking() {
+  const message = document.createElement("div");
+  message.className = "message";
+  message.id = "thinkingMessage";
+
+  const avatar = document.createElement("img");
+  avatar.className = "message-avatar";
+  avatar.src = "./鼠鼠.png";
+  avatar.alt = "鼠鼠";
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+
+  const typing = document.createElement("div");
+  typing.className = "typing";
+  typing.textContent = "鼠鼠正在翻閱知識庫";
+
+  const dots = document.createElement("span");
+  dots.className = "typing-dots";
+
+  for (let i = 0; i < 3; i++) {
+    dots.appendChild(document.createElement("i"));
+  }
+
+  typing.appendChild(dots);
+  bubble.appendChild(typing);
+
+  message.appendChild(avatar);
+  message.appendChild(bubble);
+
+  chatBody.appendChild(message);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+
+/* =====================================
+   9. 送出問題
+===================================== */
+
+async function sendQuestion() {
+  const question = questionInput.value.trim();
+
+  if (!question || isThinking) return;
+
+  isThinking = true;
+  sendButton.disabled = true;
+
+  addMessage("user", question);
+  questionInput.value = "";
+
+  chatStatus.textContent = "鼠鼠正在整理資料……";
+  showThinking();
+
+  const startTime = Date.now();
+
+  // 先判斷是否為日常互動
+  const personalityReply = getPersonalityReply(question);
+
+  // 日常互動不需要查工作知識庫
+  let results = [];
+
+  if (!personalityReply && knowledgeReady) {
+    results = searchKnowledge(question);
+  }
+
+  if (!personalityReply && !knowledgeReady) {
+    const thinkingMessage = document.getElementById("thinkingMessage");
+    if (thinkingMessage) thinkingMessage.remove();
+
+    addMessage(
+      "assistant",
+      "哎呀！我現在還讀不到知識庫。請先確認 knowledge.md 是否放在正確的位置，再重新整理資料喔！"
+    );
+
+    isThinking = false;
+    sendButton.disabled = false;
+    return;
+  }
+
+  const elapsed = Date.now() - startTime;
+  const remaining = Math.max(0, THINKING_TIME - elapsed);
+
+  await new Promise(resolve => setTimeout(resolve, remaining));
+
+  const thinkingMessage = document.getElementById("thinkingMessage");
+  if (thinkingMessage) thinkingMessage.remove();
+
+  const answer = personalityReply || createMouseAnswer(question, results);
+
+  addMessage("assistant", answer);
+
+  if (speechEnabled) {
+    speak(answer);
+  }
+
+  isThinking = false;
+  sendButton.disabled = false;
+
+  chatStatus.textContent = personalityReply
+    ? "鼠鼠正在跟你聊天！"
+    : "回答完成｜內容依據目前知識庫檢索結果整理";
+
+  questionInput.focus();
+}
+
+
+/* =====================================
+   10. 快速問題
+===================================== */
+
+function askSuggestion(question) {
+  questionInput.value = question;
+  sendQuestion();
+}
+
+
+/* =====================================
+   11. 清除對話
+===================================== */
+
+function clearChat() {
+  if (isThinking) return;
+
+  chatBody.innerHTML = "";
+
+  addMessage(
+    "assistant",
+    "嘿嘿！我們重新開始吧！🐹\n\n有什麼工作上的問題，都可以再問我一次喔！"
+  );
+
+  window.speechSynthesis?.cancel();
+}
+
+
+/* =====================================
+   12. 更新知識庫
+===================================== */
+
+async function reloadKnowledge() {
+  await loadKnowledge();
+
+  if (knowledgeReady) {
+    addMessage(
+      "assistant",
+      "我已經重新讀取知識庫了！🐹\n\n目前資料已更新，可以繼續問我問題囉！"
+    );
+  } else {
+    addMessage(
+      "assistant",
+      "唔……這次讀取資料庫失敗了。請確認 knowledge.md 的檔案位置。"
+    );
+  }
+}
+
+
+/* =====================================
+   13. 字體大小
+===================================== */
+
+function changeFont(amount) {
+  fontSize = Math.max(12, Math.min(22, fontSize + amount));
+
+  document.querySelectorAll(".bubble").forEach(bubble => {
+    bubble.style.fontSize = fontSize + "px";
+  });
+}
+
+
+/* =====================================
+   14. 語音朗讀
+===================================== */
+
+function toggleSpeech() {
+  speechEnabled = !speechEnabled;
+
+  document.getElementById("speechToggle").textContent =
+    speechEnabled ? "🔊 朗讀：開" : "🔇 朗讀：關";
+
+  if (!speechEnabled) {
+    window.speechSynthesis?.cancel();
+  }
+}
+
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+
+  utterance.lang = "zh-TW";
+  utterance.rate = 1;
+  utterance.pitch = 1;
+
+  window.speechSynthesis.speak(utterance);
+}
+
+
+/* =====================================
+   15. 語音輸入
+===================================== */
+
+function startVoiceInput() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("目前瀏覽器不支援語音輸入，請使用最新版 Chrome 或 Edge。");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "zh-TW";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  chatStatus.textContent = "正在聆聽，請開始說話……";
+
+  recognition.onresult = event => {
+    const result = event.results[0][0].transcript;
+    questionInput.value = result;
+    chatStatus.textContent = "已辨識語音，可以送出問題囉！";
+  };
+
+  recognition.onerror = () => {
+    chatStatus.textContent = "語音辨識失敗，請再試一次。";
+  };
+
+  recognition.onend = () => {
+    if (chatStatus.textContent.includes("正在聆聽")) {
+      chatStatus.textContent = "語音輸入已結束。";
+    }
+  };
+
+  recognition.start();
+}
+
+
+/* =====================================
+   16. Enter 送出
+===================================== */
+
+questionInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    sendQuestion();
+  }
+});
+
+
+/* =====================================
+   17. 啟動
+===================================== */
+
+loadKnowledge();
+
+</script>
+
+</body>
+</html>
